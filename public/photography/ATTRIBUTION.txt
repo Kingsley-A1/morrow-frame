@@ -1,0 +1,56 @@
+Morrow Frame is a fictional studio built as a design demonstration.
+"Adrian Morrow", the studio, the projects, the clients and the statistics are
+all invented. The photographs below are real works by real photographers,
+sourced from Wikimedia Commons and re-graded for this demo. They are used
+under their respective licences and are credited here.
+
+If this design is taken to production, replace every file in this directory
+with the client's own licensed photography.
+
+hero-frame.jpg
+  Source : Dülmen, Umland, Sonnenaufgang -- 2012 -- 8069.jpg
+  Author : Dietmar Rabich
+  Licence: CC BY-SA 4.0
+  Page   : https://commons.wikimedia.org/wiki/File:D%C3%BClmen%2C%20Umland%2C%20Sonnenaufgang%20--%202012%20--%208069.jpg
+
+salt-and-iron.jpg
+  Source : Reynisdrangar basalt rocks.jpg
+  Author : Jakub Fryš
+  Licence: CC BY-SA 4.0
+  Page   : https://commons.wikimedia.org/wiki/File:Reynisdrangar%20basalt%20rocks.jpg
+
+vertical-light.jpg
+  Source : Black and white facade (Unsplash).jpg
+  Author : Osman Rana osmanrana
+  Licence: CC0
+  Page   : https://commons.wikimedia.org/wiki/File:Black%20and%20white%20facade%20(Unsplash).jpg
+
+the-quiet-machine.jpg
+  Source : Pipes in the water treatment plant of an abandoned steel factory in Oupeye, Belgium (DSCF3276).jpg
+  Author : Trougnouf
+  Licence: CC BY 4.0
+  Page   : https://commons.wikimedia.org/wiki/File:Pipes%20in%20the%20water%20treatment%20plant%20of%20an%20abandoned%20steel%20factory%20in%20Oupeye%2C%20Belgium%20(DSCF3276).jpg
+
+nightshift.jpg
+  Source : Times Square Rain (6387401445).jpg
+  Author : Eden, Janine and Jim from New York City
+  Licence: CC BY 2.0
+  Page   : https://commons.wikimedia.org/wiki/File:Times%20Square%20Rain%20(6387401445).jpg
+
+atlas-bloom.jpg
+  Source : White mountains and pink clouds (Unsplash).jpg
+  Author : Sebastien Hamel p34k
+  Licence: CC0
+  Page   : https://commons.wikimedia.org/wiki/File:White%20mountains%20and%20pink%20clouds%20(Unsplash).jpg
+
+the-long-room.jpg
+  Source : Abandoned factory interior (31260792602).jpg
+  Author : Fairy Duff from Adelaide, South Australia
+  Licence: Public domain
+  Page   : https://commons.wikimedia.org/wiki/File:Abandoned%20factory%20interior%20(31260792602).jpg
+
+portrait.jpg
+  Source : Abandoned Factory (228428627).jpeg
+  Author : I Am Svoboda
+  Licence: CC0
+  Page   : https://commons.wikimedia.org/wiki/File:Abandoned%20Factory%20(228428627).jpeg

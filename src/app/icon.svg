@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" fill="#0a0a0b"/>
+  <!-- an aperture/frame mark: four corner brackets around an ember centre -->
+  <g fill="none" stroke="#ece9e2" stroke-width="4">
+    <path d="M12 22V12h10"/>
+    <path d="M42 12h10v10"/>
+    <path d="M52 42v10H42"/>
+    <path d="M22 52H12V42"/>
+  </g>
+  <circle cx="32" cy="32" r="8" fill="#e4572e"/>
+</svg>

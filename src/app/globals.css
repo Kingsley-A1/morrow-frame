@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+/* ============================================================
+   MORROW FRAME — design tokens
+
+   Two themes. Light is the default; dark is opt-in via
+   [data-theme="dark"] on <html>.
+
+   Semantic names only — `--color-page`, `--color-ink`, never
+   "black"/"white" — so a single set of components serves both
+   themes without conditional classes.
+   ============================================================ */
+
+@theme {
+  /* Fixed brand values, identical in both themes */
+  --color-ember: #cf4318;
+  --color-bone: #ece9e2;
+  --color-obsidian: #0a0a0b;
+
+  /* Semantic surfaces + type. Redefined per theme below. */
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-inverse: var(--inverse);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-on-inverse: var(--on-inverse);
+  --color-on-inverse-soft: var(--on-inverse-soft);
+
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-editorial: var(--font-instrument), Georgia, serif;
+
+  /* Blocks are square. 2px is the ceiling. */
+  --radius-block: 2px;
+}
+
+/* ------------------------------------------------------------
+   Themes
+   ------------------------------------------------------------ */
+
+@layer base {
+  :root {
+    --gutter: clamp(1.25rem, 4vw, 4.5rem);
+
+    /* LIGHT (default) — warm paper, near-black ink */
+    --page: #f4f2ed;
+    --panel: #e7e3da;
+    --inverse: #0a0a0b;
+    --ink: #16161a;
+    --ink-soft: #55524c;
+    --ink-faint: #8b8780;
+    --on-inverse: #ece9e2;
+    --on-inverse-soft: #a39f96;
+
+    --rule: color-mix(in srgb, #16161a 15%, transparent);
+    --rule-strong: color-mix(in srgb, #16161a 28%, transparent);
+
+    /* Canvas rig colours, read by the hero from CSS */
+    --rig-line: rgba(22, 22, 26, 0.62);
+    --rig-line-dim: rgba(22, 22, 26, 0.24);
+    --rig-grid: rgba(22, 22, 26, 0.5);
+    --rig-shadow: rgba(22, 22, 26, 0.22);
+
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    --page: #0a0a0b;
+    --panel: #131316;
+    --inverse: #ece9e2;
+    --ink: #ece9e2;
+    --ink-soft: #948f86;
+    --ink-faint: #6a665f;
+    --on-inverse: #101012;
+    --on-inverse-soft: #45423c;
+
+    --rule: color-mix(in srgb, #ece9e2 14%, transparent);
+    --rule-strong: color-mix(in srgb, #ece9e2 26%, transparent);
+
+    --rig-line: rgba(236, 233, 226, 0.72);
+    --rig-line-dim: rgba(236, 233, 226, 0.26);
+    --rig-grid: rgba(236, 233, 226, 0.5);
+    --rig-shadow: rgba(0, 0, 0, 0.55);
+
+    color-scheme: dark;
+  }
+
+  /* Ember needs a touch more brightness to hold up on the dark page */
+  [data-theme="dark"] {
+    --color-ember: #e4572e;
+  }
+
+  html {
+    background-color: var(--page);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* NOTE: no `scroll-behavior: smooth` — ScrollTrigger drives the hero's
+     scroll math and native smooth scrolling fights it. Anchor jumps are
+     animated in JS instead (see the nav). */
+  body {
+    background-color: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-ember);
+    color: #fff;
+  }
+
+  /* Visible, on-brand focus. Never removed without a replacement. */
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img,
+  canvas,
+  svg {
+    display: block;
+  }
+}
+
+/* ------------------------------------------------------------
+   Surfaces
+
+   `.surface-invert` flips a section to the opposite polarity of
+   whatever theme is active — light page => dark band, dark page
+   => light band. That keeps the ink/bone alternation that gives
+   the page its rhythm working in BOTH themes, instead of hard
+   coding one section to be dark.
+   ------------------------------------------------------------ */
+
+@layer components {
+  .surface-invert {
+    background-color: var(--inverse);
+    color: var(--on-inverse);
+    --ink: var(--on-inverse);
+    --ink-soft: var(--on-inverse-soft);
+    --ink-faint: var(--on-inverse-soft);
+    --rule: color-mix(in srgb, currentColor 16%, transparent);
+  }
+}
+
+/* ------------------------------------------------------------
+   Layout primitives
+   ------------------------------------------------------------ */
+
+@utility shell {
+  width: 100%;
+  max-width: 1720px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Hairline structural rules — the grid skeleton */
+@utility rule-t {
+  border-top: 1px solid var(--rule);
+}
+@utility rule-b {
+  border-bottom: 1px solid var(--rule);
+}
+@utility rule-l {
+  border-left: 1px solid var(--rule);
+}
+@utility rule-r {
+  border-right: 1px solid var(--rule);
+}
+
+/* ------------------------------------------------------------
+   Fluid type scale
+   ------------------------------------------------------------ */
+
+@utility t-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 12.5vw, 13rem);
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+
+@utility t-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7.5vw, 7rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+
+@utility t-section {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.6vw, 4.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+@utility t-lede {
+  font-size: clamp(1.0625rem, 1.5vw, 1.5rem);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+  font-weight: 400;
+}
+
+@utility t-body {
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  line-height: 1.62;
+  letter-spacing: -0.005em;
+}
+
+/* Mono metadata — the EXIF voice used across the whole site */
+@utility t-meta {
+  font-family: var(--font-mono);
+  font-size: clamp(0.625rem, 0.78vw, 0.75rem);
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@utility t-editorial {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+/* Tabular figures so counters don't reflow while animating */
+@utility nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ------------------------------------------------------------
+   Reveal primitives.
+   GSAP animates these; CSS defines the resting state so there is
+   a sane no-JS / reduced-motion fallback.
+   ------------------------------------------------------------ */
+
+@layer components {
+  .reveal-line {
+    display: block;
+    overflow: hidden;
+  }
+  .reveal-line > * {
+    display: block;
+    transform: translate3d(0, 105%, 0);
+  }
+
+  .reveal-fade {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  .reveal-clip {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  /* Theme toggle: which glyph and label show is decided in CSS off
+     [data-theme], so the button's markup is identical in both themes and
+     hydration has nothing to disagree about. */
+  .theme-moon,
+  .theme-label-dark {
+    display: none;
+  }
+  [data-theme="dark"] .theme-sun,
+  [data-theme="dark"] .theme-label-light {
+    display: none;
+  }
+  [data-theme="dark"] .theme-moon {
+    display: block;
+  }
+  [data-theme="dark"] .theme-label-dark {
+    display: inline;
+  }
+
+  /* Autofocus-bracket pointer: marks pull in over actionable elements */
+  .cursor-bracket {
+    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-active="true"] .cursor-bracket {
+    transform: scale(1.6);
+  }
+}
+
+/* No-JS safety lives in a <noscript> stylesheet in the root layout, so that
+   nothing has to mutate the DOM before hydration. */
+
+/* ------------------------------------------------------------
+   Reduced motion — everything resolves to its final state
+   ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-line > *,
+  .reveal-fade {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .reveal-clip {
+    clip-path: none !important;
+  }
+}
